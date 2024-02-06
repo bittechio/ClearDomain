@@ -6,8 +6,10 @@ using SimpleDomain.Common;
 
 namespace SimpleDomain.IntPrimary
 {
-    /// <inheritdoc />
-    public abstract class Entity : Entity<int>
+    /// <summary>
+    /// Base class for all <see cref="int"/> entities.
+    /// </summary>
+    public abstract class Entity : Entity<int>, IEntity
     {
         /// <summary>
         /// Initializes a new instance of the <see cref="Entity"/> class.
