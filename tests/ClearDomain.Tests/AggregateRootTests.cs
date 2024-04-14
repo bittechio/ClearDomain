@@ -52,6 +52,29 @@ namespace ClearDomain.Tests
         }
 
         /// <summary>
+        /// Ensures an aggregate root has the correct types.
+        /// </summary>
+        [TestMethod]
+        public void AggregateRoot_HasTheCorrectTypes()
+        {
+            var root = new TestAggregateRoot();
+
+            Assert.IsInstanceOfType<Entity<Guid>>(root);
+            Assert.IsInstanceOfType<IAggregateRoot<Guid>>(root);
+
+            IEntity<Guid> secondRoot = new TestAggregateRoot();
+
+            Assert.IsInstanceOfType<IEntity<Guid>>(secondRoot);
+        }
+
+        /// <summary>
+        /// Test domain event.
+        /// </summary>
+        public class TestDomainEvent : IDomainEvent
+        {
+        }
+
+        /// <summary>
         /// Test aggregate root.
         /// </summary>
         internal class TestAggregateRoot : AggregateRoot
@@ -71,13 +94,6 @@ namespace ClearDomain.Tests
                 : base(id)
             {
             }
-        }
-
-        /// <summary>
-        /// Test domain event.
-        /// </summary>
-        internal class TestDomainEvent : IDomainEvent
-        {
         }
     }
 }
